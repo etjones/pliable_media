@@ -1,0 +1,14 @@
+{
+  "name": "pliable-media",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scripted screenshots and short clips of Pliable, and the published media itself.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.ts\"",
+    "capture": "node src/cli.ts capture",
+    "publish-media": "node src/cli.ts publish",
+    "url": "node src/cli.ts url"
+  }
+}
