@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { missingFromCheckout, runnerCommand } from "../src/checkout.ts";
+import { linkModules, missingFromCheckout, runnerCommand } from "../src/checkout.ts";
 import { destinations, mayReplace, placeFolder, publish } from "../src/publish.ts";
 
 test("media goes under pr, issues or docs and nowhere else", () => {
@@ -74,4 +74,24 @@ test("the run uses the checkout's own runner and this repository's config", () =
   assert.deepEqual(args, ["test", "--config", "/m/playwright.config.ts", "pushpull"]);
   assert.equal(env.PLIABLE_CHECKOUT, "/c");
   assert.equal(env.CAPTURE_PAGE_PORT, "5293");
+  assert.equal(env.VITE_NO_STARTUP_PROMPTS, "1");
+});
+
+test("the modules link follows the checkout, replacing the one from an earlier run", () => {
+  const root = mkdtempSync(join(tmpdir(), "pliable-media-root-"));
+  const checkouts = ["a", "b"].map((name) => {
+    const checkout = mkdtempSync(join(tmpdir(), `pliable-media-${name}-`));
+    mkdirSync(join(checkout, "app", "node_modules"), { recursive: true });
+    return checkout;
+  });
+  for (const checkout of checkouts) {
+    linkModules(root, checkout);
+    assert.equal(readlinkSync(join(root, "node_modules")), join(checkout, "app", "node_modules"));
+  }
+});
+
+test("a real node_modules folder is never removed", () => {
+  const root = mkdtempSync(join(tmpdir(), "pliable-media-root-"));
+  mkdirSync(join(root, "node_modules"));
+  assert.throws(() => linkModules(root, "/c"), /real folder/);
 });

@@ -47,7 +47,7 @@ export default defineConfig({
       command: `npx vite --host ${ADDRESS} --port ${PAGE_PORT} --strictPort`,
       cwd: join(CHECKOUT, "app"),
       port: PAGE_PORT,
-      env: { VITE_CORE_PORT: String(CORE_PORT) },
+      env: { VITE_CORE_PORT: String(CORE_PORT), VITE_NO_STARTUP_PROMPTS: need("VITE_NO_STARTUP_PROMPTS") },
       reuseExistingServer: false,
       timeout: 60_000,
     },

@@ -1,6 +1,6 @@
 /** The Pliable checkout a capture runs against. Captures use the checkout's own browser-test runner and installed
  *  browsers, reached through a node_modules link here, so this repository installs nothing of its own. */
-import { existsSync, lstatSync, rmSync, symlinkSync } from "node:fs";
+import { existsSync, lstatSync, symlinkSync, unlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 /** What has to be in a checkout before it can be captured; the list of what is missing (empty when ready). */
@@ -26,7 +26,7 @@ export function linkModules(root: string, checkout: string): void {
   const link = join(root, "node_modules");
   const there = lstatSync(link, { throwIfNoEntry: false });
   if (there && !there.isSymbolicLink()) throw new Error(`${link} is a real folder; it must be a link this tool manages. Remove it.`);
-  if (there) rmSync(link);
+  if (there) unlinkSync(link);
   symlinkSync(join(checkout, "app", "node_modules"), link, "dir");
 }
 
@@ -52,6 +52,8 @@ export function runnerCommand(root: string, run: CaptureRun): { command: string;
       CAPTURE_HEIGHT: String(run.height),
       CAPTURE_CORE_PORT: String(run.corePort),
       CAPTURE_PAGE_PORT: String(run.pagePort),
+      // A checkout that knows this keeps its first-use pop-ups out of captures; its shared steps read it too.
+      VITE_NO_STARTUP_PROMPTS: "1",
     },
   };
 }
