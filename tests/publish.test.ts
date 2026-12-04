@@ -68,13 +68,15 @@ test("a checkout reports what it lacks", () => {
 });
 
 test("the run uses the checkout's own runner and this repository's config", () => {
-  const run = { checkout: "/c", out: "/o", scenarios: ["pushpull"], width: 1280, height: 720, corePort: 8793, pagePort: 5293 };
+  const run = { checkout: "/c", out: "/o", scenarios: ["pushpull"], width: 1280, height: 720, corePort: 8793, pagePort: 5293, fresh: false };
   const { command, args, env } = runnerCommand("/m", run);
   assert.equal(command, "/c/app/node_modules/.bin/playwright");
   assert.deepEqual(args, ["test", "--config", "/m/playwright.config.ts", "pushpull"]);
   assert.equal(env.PLIABLE_CHECKOUT, "/c");
   assert.equal(env.CAPTURE_PAGE_PORT, "5293");
   assert.equal(env.VITE_NO_STARTUP_PROMPTS, "1");
+  assert.equal(env.CAPTURE_FRESH, "0");
+  assert.equal(runnerCommand("/m", { ...run, fresh: true }).env.CAPTURE_FRESH, "1");
 });
 
 test("the modules link follows the checkout, replacing the one from an earlier run", () => {

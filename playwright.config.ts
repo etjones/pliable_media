@@ -30,7 +30,8 @@ export default defineConfig({
     {
       name: "capture",
       testMatch: /\.capture\.ts/,
-      dependencies: ["first run"],
+      // CAPTURE_FRESH leaves the first-use notice unread, for a capture of first use itself.
+      dependencies: process.env.CAPTURE_FRESH === "1" ? [] : ["first run"],
       use: { ...browser, video: { mode: "on", size: SIZE } },
     },
   ],

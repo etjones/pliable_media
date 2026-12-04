@@ -37,6 +37,8 @@ export interface CaptureRun {
   width: number;
   height: number;
   corePort: number;
+  /** Leave the first-use notice unread, for a capture of first use itself. */
+  fresh: boolean;
   pagePort: number;
 }
 
@@ -54,6 +56,7 @@ export function runnerCommand(root: string, run: CaptureRun): { command: string;
       CAPTURE_PAGE_PORT: String(run.pagePort),
       // A checkout that knows this keeps its first-use pop-ups out of captures; its shared steps read it too.
       VITE_NO_STARTUP_PROMPTS: "1",
+      CAPTURE_FRESH: run.fresh ? "1" : "0",
     },
   };
 }

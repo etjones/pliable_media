@@ -36,6 +36,10 @@ node src/cli.ts capture <scenario> --pliable <path to a Pliable checkout> --labe
   missing, report it; do not install into a checkout that is not yours to change without asking.
 - **Before and after:** run the same scenario twice with different checkouts and labels, for example
   `--pliable <main worktree> --label before` and `--pliable <feature checkout> --label after`. Same size, same steps.
+- `--fresh` leaves the first-use notice unread; use it only for a capture of first use itself (the `startup`
+  scenario). Without it the notice is read before the scenarios run.
+- Captures set `VITE_NO_STARTUP_PROMPTS=1`. A checkout that honors it shows no first-use card or tips; an older one
+  still shows them.
 - Formats: `gif` plays inline when linked from a PR or issue (the default). `webp` is smaller and also inline. `mp4`
   is sharpest but GitHub only plays it when a person drags it into the comment box; by link it is just a link.
 - Keep clips short (under about 10 seconds) so a GIF stays a few megabytes. `--width` (default 800) and `--fps`

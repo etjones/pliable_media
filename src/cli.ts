@@ -11,9 +11,10 @@ import { markdownFor } from "./urls.ts";
 
 const USAGE = `Usage:
   node src/cli.ts capture [scenario...] --pliable <checkout> [--label <name>] [--formats gif,webp,mp4]
-                          [--width 800] [--fps 15] [--size 1280x720] [--core-port 8793] [--page-port 5293]
+                          [--width 800] [--fps 15] [--size 1280x720] [--core-port 8793] [--page-port 5293] [--fresh]
       Runs scenarios/<scenario>.capture.ts (all of them when none is named) against the checkout and writes
       stills and clips to out/<label>/ (label "latest" when not given). PLIABLE_CHECKOUT can stand in for --pliable.
+      --fresh leaves the first-use notice unread, for a capture of first use itself.
 
   node src/cli.ts publish --to <pr/N | issues/N | docs[/name]> [--push] <file...>
       Copies the files under media/, commits them and prints the markdown that shows them. Pushes only with --push.
@@ -61,6 +62,7 @@ function capture(argv: string[]): void {
       size: { type: "string", default: "1280x720" },
       "core-port": { type: "string", default: "8793" },
       "page-port": { type: "string", default: "5293" },
+      fresh: { type: "boolean", default: false },
     },
   });
   if (!values.pliable) throw new Error("Say which Pliable checkout to capture: --pliable <path>");
@@ -75,6 +77,7 @@ function capture(argv: string[]): void {
     checkout,
     out,
     scenarios: positionals,
+    fresh: values.fresh,
     width: Number(size[1]),
     height: Number(size[2]),
     corePort: number(values["core-port"], "--core-port"),

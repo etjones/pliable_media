@@ -43,7 +43,8 @@ node src/cli.ts capture pushpull --pliable /path/to/Pliable --label after --form
 
 Capture options: `--label` (folder under `out/`, default `latest`), `--formats` (`gif`, `webp`, `mp4`; default `gif`),
 `--width` (default 800), `--fps` (default 15), `--size` (the page, default `1280x720`), `--core-port` (8793) and
-`--page-port` (5293). `PLIABLE_CHECKOUT` can stand in for `--pliable`.
+`--page-port` (5293). `PLIABLE_CHECKOUT` can stand in for `--pliable`. `--fresh` leaves the first-use notice unread, for a
+capture of first use itself (`scenarios/startup.capture.ts`).
 
 ### Before and after
 
